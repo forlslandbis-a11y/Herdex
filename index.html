@@ -54,7 +54,7 @@ input[type=text] { border:1px solid var(--line); border-radius:8px; padding:8px;
 <script type="module">
 import { Wllama } from 'https://cdn.jsdelivr.net/npm/@wllama/wllama@4.1.0/esm/index.js';
 const $ = id => document.getElementById(id);
-const DEFAULT = 'https://huggingface.co/devmasterheh/Herdex/resolve/main/bonsai2-4b-q2/model-00001-of-00003.gguf';
+const DEFAULT = location.origin + '/model/bonsai2-4b-q2/model-00001-of-00003.gguf';
 $('url').value = DEFAULT;
 try { $('url').value = localStorage.getItem('url') || DEFAULT; } catch {}
 
