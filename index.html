@@ -56,7 +56,6 @@ import { Wllama } from 'https://cdn.jsdelivr.net/npm/@wllama/wllama@4.1.0/esm/in
 const $ = id => document.getElementById(id);
 const DEFAULT = location.origin + '/model/bonsai2-4b-q2/model-00001-of-00003.gguf';
 $('url').value = DEFAULT;
-try { $('url').value = localStorage.getItem('url') || DEFAULT; } catch {}
 
 const wllama = new Wllama({ default: 'https://cdn.jsdelivr.net/npm/@wllama/wllama@4.1.0/esm/wasm/wllama.wasm' });
 $('env').textContent = `멀티스레드 가능: ${crossOriginIsolated ? '예' : '아니오'} | WebGPU: ${navigator.gpu ? '있음' : '없음'} | CPU 코어: ${navigator.hardwareConcurrency}`;
@@ -74,7 +73,6 @@ $('load').onclick = async () => {
         $('status').textContent = `내려받는 중 ${(loaded / total * 100).toFixed(0)}% (${sec()}초)`;
       },
     });
-    try { localStorage.setItem('url', url); } catch {}
     $('status').textContent = `로딩 완료: ${sec()}초 | 스레드 ${wllama.getNumThreads()}`;
     $('ask').disabled = false;
   } catch (e) {
